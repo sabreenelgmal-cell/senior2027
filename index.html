@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body,html{
+margin:0;
+padding:0;
+font-family:'Poppins',sans-serif;
+}
+
+/* PAGE */
+.page{
+display:none;
+width:100%;
+min-height:100vh;
+text-align:center;
+color:white;
+}
+
+/* PAGE 1 (PINK BACKGROUND + FIREWORKS) */
+#page1.active{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+/* 🎀 الخلفية الوردية */
+background:linear-gradient(135deg,#ce0a69,#ff69b4,#dc0b62);
+
+position:relative;
+overflow:hidden;
+}
+
+/* PAGE 2 */
+#page2.active{
+display:block;
+background:#ffb6d5;
+color:#333;
+padding:80px 20px;
+}
+
+/* CANVAS FIREWORKS */
+#fireworks{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:0;
+}
+
+/* CONTENT فوق الألعاب النارية */
+#page1 > *:not(canvas){
+position:relative;
+z-index:2;
+}
+
+/* BUTTON */
+button{
+padding:14px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#830140,#ff85c1);
+color:white;
+cursor:pointer;
+margin-top:20px;
+transition:0.3s;
+}
+button:hover{
+transform:scale(1.1);
+}
+
+/* GRID RESPONSIVE */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
+gap:20px;
+max-width:1200px;
+margin:auto;
+}
+
+/* CARD */
+.card{
+background:white;
+color:black;
+padding:10px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+cursor:pointer;
+display:flex;
+flex-direction:column;
+align-items:center;
+transition:0.3s ease;
+
+opacity:0;
+transform:translateY(20px);
+animation:fadeIn 0.6s forwards;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeIn{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.card img{
+width:100%;
+height:140px;
+object-fit:cover;
+border-radius:15px;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+max-width:400px;
+color:#333;
+}
+
+.message{
+margin-top:15px;
+max-width:650px;
+padding:20px;
+text-align:center;
+animation:fadeUp 1.2s ease;
+}
+
+.message p{
+margin:10px 0;
+font-size:16px;
+line-height:1.8;
+color:rgba(255,255,255,0.9);
+}
+
+.message .main{
+font-size:26px;
+font-weight:700;
+color:#fff;
+text-shadow:0 3px 15px rgba(255,255,255,0.3);
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.bg-hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:0;
+}
+
+.bg-hearts span{
+position:absolute;
+bottom:-20px;
+font-size:18px;
+animation:floatHearts 7s linear infinite;
+opacity:0.6;
+}
+
+@keyframes floatHearts{
+0%{
+transform:translateY(0) scale(1);
+opacity:0;
+}
+10%{opacity:1;}
+100%{
+transform:translateY(-110vh) scale(1.4);
+opacity:0;
+}
+}
+.back-btn{
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:25px;
+background:#ff4fa3;
+color:white;
+cursor:pointer;
+margin-bottom:20px;
+transition:0.3s;
+}
+
+.back-btn:hover{
+transform:scale(1.1);
+background:#ff2f8a;
+}
+
+</style>
+</head>
+
+<body>
+    <div class="bg-hearts"></div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+
+<!-- 🎆 Fireworks -->
+<canvas id="fireworks"></canvas>
+
+<h1>Welcome Senior 2027 🎓</h1>
+<p>Congratulations Beautiful Graduates 💖</p>
+
+
+<img src="images/senior.jpg" alt="Senior 2027"
+style="width:220px;margin:20px 0;border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+
+<div class="message">
+  <p class="main">Don't forget us 💛</p>
+  <p>We laughed, we cried, we grew together.</p>
+  <p>No matter where life takes us, we'll always have these memories.</p>
+</div>
+
+<button onclick="goPage2()">✨ See Our Stars ✨</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+
+<h2>💖 Our Gorgeous Graduates 💖</h2>
+
+<div class="grid">
+
+<div class="card" data-title="Roro" data-desc="She's the most  kindest person in the class, and her smile  is so sweet She loves all her friends and all her memories with them💕
+Always with you in any gathering or outing 💅">
+<img src="images/1.jpg">
+<h4>Roaa Maher</h4>
+<p>So proud of you 🎓</p>
+</div>
+
+<div class="card" data-title="️☝🥇نمبر وان" data-desc="
+You can call me if u have any problem,iconic,creative,all of u love me bc Iam the most perfect person u have ever met,the pillar of2/2🐰💗">
+<img src="images/2.jpg">
+<h4>Revan Mohamed</h4>
+<p>Always shining ✨</p>
+</div>
+
+<div class="card" data-title="ه‍َنا 🕊️" data-desc="
+A perfect person to talk to-fun, enjoyable,sleeps a lot and can't be compared to anyone else">
+<img src="images/3.jpg">
+<h4>Hana Ali</h4>
+<p>Best memories 💖</p>
+</div>
+
+<div class="card" data-title="الملكة👑" data-desc="
+eating date?I'm ready,perfect,paved the way for cooking،a good listener,friends are the most important thing in my life,I love all of them💕">
+<img src="images/4.jpg">
+<h4>Malak Ahmed</h4>
+<p>Beautiful soul 💕</p>
+</div>
+
+<div class="card" data-title="Haneen🌸" data-desc="
+She is a kind and pure-hearted girl who trusts people easily.
+She’s beautiful like a princess, with a soft and calm vibe.🪄
+She has a warm smile and a gentle personality that makes people love her.
+She’s caring and always brings a peaceful feeling wherever she goes.💌">
+<img src="images/5.jpg">
+<h4>Haneen Ahmed</h4>
+<p>Dream big 🌸</p>
+</div>
+
+<div class="card" data-title="Simona🐙" data-desc="
+She is a very beautiful person, her style is great, her vibe is really nice, her cheeks are so cute, and she is an amazing friend, daughter, and girl. She loves you all 💅🏻😍">
+<img src="images/6.jpg">
+<h4>Sama Ali</h4>
+<p>Future star ⭐</p>
+</div>
+
+<div class="card" data-title="SOU" data-desc="
+ sweet and pretty girl😌
+you can’t
+imagine the class without me
+ the fashionista and the model of the class 🫣💅
+I love you all so much, and every moment with you means a lot to me
+These will always be my sweetest memories ✨">
+<img src="images/7.jpg">
+<h4>Samia Essam</h4>
+<p>Strong & amazing 💪</p>
+</div>
+
+<div class="card" data-title="shahoda" data-desc="
+I'm beautiful, no need to say more. I have green eyes, you'll rarely find someone like me. I love to laugh and I love making memories with my friends, and I hope we stay together like this forever.🫦">
+<img src="images/8.jpg">
+<h4>Shahd Mahgoob</h4>
+<p>Pure elegance 💖</p>
+</div>
+
+<div class="card" data-title="Gangoona ✨" data-desc="
+The life of every hangout—nothing is fun without me, and I’m always the reason behind your laughter 😌💕
+There’s no one kinder than me
+I love you all so much, and I truly enjoy every moment we spend together 💖">
+<img src="images/9.jpg">
+<h4>Gana Salah</h4>
+<p>Always smiling 😊</p>
+</div>
+
+<div class="card" data-title="رانيا" data-desc="
+جريئةُ القلبِ، ما لانَتْ لغيرِ إلهِها،
+وفي ضحكتِها دُنيا من السِّحرِ تُغري وتُحيي 🌷
+">
+<img src="images/10.jpg">
+<h4>Rania Hassan</h4>
+<p>Brilliant mind 🧠</p>
+</div>
+
+<div class="card" data-title="moka💕" data-desc="
+ is the calmest girl in the group. She’s usually quiet, but her smile is so bright it always shows. She really loves going out and having fun, and she has her own little world that makes her special🪄">
+<img src="images/11.jpg">
+<h4>Malak Ahmed</h4>
+<p>Kind heart 💕</p>
+</div>
+
+<div class="card" data-title="خميرة😋" data-desc="
+She is confident and has a strong personality.
+Her laugh is loud and fun, like a dancer’s laugh💃 that grabs attention. She’s very social, always around people, and she’s well-known—everyone knows her and likes being with her.
+
+">
+<img src="images/12.jpg">
+<h4>Amira Fakhary</h4>
+<p>Shining bright ✨</p>
+</div>
+
+<div class="card" data-title="Lolo💅🔥" data-desc="
+I’m not an ordinary person…
+I laugh a lot, but deep inside I have a personality that knows exactly what it wants.
+I don’t try to stand out, yet my presence is noticed effortlessly.
+I walk my own path, I don’t copy anyone, and every step I take brings me closer to myself.
+I’m not perfect, but I’m special in my own way — and that’s enough.
+I love laughing, and I truly love everyone around me.">
+<img src="images/13.jpg">
+<h4>Alaa Safy</h4>
+<p>Queen energy 👑</p>
+</div>
+
+<div class="card" data-title="hanoon💟" data-desc="
+She has a strong
+ natural charisma that makes her stand out without even trying. She’s very social, always connecting easily with people and bringing positive energy wherever she goes. Confident in herself and her presence, she carries a vibe that shows she’s قادرة💪🏻 on anything she sets her mind to.">
+<img src="images/14.jpg">
+<h4>Haneen Mohamed</h4>
+<p>Lovely memories 📸</p>
+</div>
+
+<div class="card" data-title="اوسي" data-desc="
+زَهْرَةٌ في شموخِ العِزِّ قد نَبَتَتْ،
+لا تهابُ سوى الرحمنِ، وبالضِّحكِ تُحيي ما ذَبُلَ 🌷">
+<img src="images/15.jpg">
+<h4>Wisam Mohamed</h4>
+<p>Dream achiever 🌟</p>
+</div>
+
+<div class="card" data-title="Remas💗🫧" data-desc="
+Blod,not afraid of anyone,anyone could talk to me comfortably,have a perfect style,a strong independent woman💪">
+<img src="images/16.jpg">
+<h4>Remass Mohamed</h4>
+<p>Beautiful star 💖</p>
+</div>
+
+</div>
+    <button class="back-btn" onclick="goPage1()">⬅ Back</button>
+
+
+</div>
+
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<h3 id="popup-title"></h3>
+<p id="popup-message"></p>
+<button onclick="closePopup()">🌟 Never Forget</button>
+</div>
+</div>
+
+<script>
+
+/* NAV */
+function goPage2(){
+document.getElementById('page1').classList.remove('active');
+document.getElementById('page2').classList.add('active');
+}
+
+/* POPUP */
+document.querySelectorAll('.card').forEach(card=>{
+card.addEventListener('click', ()=>{
+document.getElementById('popup-title').innerText =
+card.getAttribute('data-title');
+
+document.getElementById('popup-message').innerText =
+card.getAttribute('data-desc');
+
+document.getElementById('popup').style.display='flex';
+});
+});
+
+function closePopup(){
+document.getElementById('popup').style.display='none';
+}
+
+/* 🎆 FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+class Particle{
+constructor(x,y){
+this.x=x;
+this.y=y;
+this.angle=Math.random()*Math.PI*2;
+this.speed=Math.random()*5+2;
+this.radius=Math.random()*3+1;
+this.alpha=1;
+this.color=`hsl(${Math.random()*360},100%,60%)`;
+}
+
+update(){
+this.x += Math.cos(this.angle)*this.speed;
+this.y += Math.sin(this.angle)*this.speed;
+this.alpha -= 0.01;
+}
+
+draw(){
+ctx.globalAlpha=this.alpha;
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+ctx.fillStyle=this.color;
+ctx.fill();
+ctx.globalAlpha=1;
+}
+}
+
+let particles=[];
+
+function createFirework(){
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+
+for(let i=0;i<80;i++){
+particles.push(new Particle(x,y));
+}
+}
+
+function animate(){
+ctx.fillStyle="rgba(255,105,180,0.15)"; /* 🎀 pink fade */
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+p.update();
+p.draw();
+if(p.alpha<=0){
+particles.splice(index,1);
+}
+});
+
+requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 1200);
+animate();
+function createBackgroundHearts(){
+const container = document.querySelector(".bg-hearts");
+
+for(let i=0;i<40;i++){
+let span = document.createElement("span");
+span.innerHTML = "💖";
+
+span.style.left = Math.random()*100 + "vw";
+span.style.animationDuration = (4 + Math.random()*6) + "s";
+span.style.fontSize = (10 + Math.random()*25) + "px";
+span.style.opacity = Math.random();
+
+container.appendChild(span);
+}
+}
+
+createBackgroundHearts();
+function goPage1(){
+document.getElementById('page2').classList.remove('active');
+document.getElementById('page1').classList.add('active');
+}
+
+</script>
+
+</body>
+</html>
